@@ -1,5 +1,5 @@
 import { Given, When, Then } from "@badeball/cypress-cucumber-preprocessor";
-import LoginPage from "../pages/LoginPage";
+import LoginPage from "../../pages/LoginPage";
 
 Given("que estou na página de login", () => {
   LoginPage.visitar();
@@ -15,9 +15,9 @@ When("clico em entrar", () => {
 });
 
 Then("vejo a página inicial", () => {
-  cy.url().should("not.include", "/login"); // AJUSTE
+  cy.location("pathname", { timeout: 10000 }).should("eq", "/admin-dashboard.html");
 });
 
 Then("vejo a mensagem de erro {string}", (mensagem) => {
-  cy.contains(mensagem).should("be.visible");
+  cy.get("#alert-container").should("be.visible").and("contain", mensagem);
 });

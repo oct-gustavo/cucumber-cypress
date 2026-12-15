@@ -6,7 +6,7 @@ const { createEsbuildPlugin } = require('@badeball/cypress-cucumber-preprocessor
 module.exports = defineConfig({
   e2e: {
     baseUrl: "http://localhost:3000",
-    specPattern: 'cypress/e2e/**/*.feature',
+    specPattern: ['cypress/e2e/**/*.feature', 'cypress/e2e/**/*.cy.js'],
     async setupNodeEvents(on, config) {
       await addCucumberPreprocessorPlugin(on, config)
       on('file:preprocessor', createBundler({plugins: [createEsbuildPlugin(config)]}))

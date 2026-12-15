@@ -1,45 +1,27 @@
-# cucumber-cypress-exemplo
+# Hub de Leitura — testes com Cypress
 
-Exemplo de automação de testes usando Cypress com Cucumber para estudantes da EBAC.
+Projeto de testes para o exercício da EBAC, com Cypress, Cucumber e JavaScript.
 
-## 📋 Pré-requisitos
+## Pré-requisitos
 
-- Node.js (versão 14 ou superior)
-- npm ou yarn
-- Git
+- Node.js 18 ou superior e npm
+- Visual Studio Code ou outro editor
+- Hub de Leitura integrado com banco de dados e contas de demonstração
 
-## 🚀 Como usar este projeto
+## Execução
 
-### 1. Clone o repositório
-```bash
-git clone https://github.com/EBAC-QE/cucumber-cypress-exemplo.git
-cd cucumber-cypress-exemplo
-```
+1. No projeto `hub-de-leitura-integrado`, instale as dependências com `npm install` e inicie o servidor com `npm start`, seguindo as instruções do próprio projeto. O Hub deve estar disponível em `http://localhost:3000`.
+2. Nesta pasta, execute `npm ci`.
+3. Execute `npm test` para rodar toda a suíte ou `npx cypress open` para abrir a interface.
 
-### 2. Instale as dependências
-```bash
-npm install
-```
+## Cenários
 
-### 3. Execute os testes
-```bash
-# Executar testes em modo headless
-npx cypress run
+| Arquivo | Cobertura |
+| --- | --- |
+| `cypress/e2e/intercept/login.intercept.cy.js` | Login com respostas simuladas 200 e 401, verificando redirecionamento e mensagem de erro |
+| `cypress/e2e/appactions/home.appactions.cy.js` | Acesso ao painel administrativo com sessão preparada pela API |
+| `cypress/e2e/login.feature` | Login válido e inválido com Cucumber e API real |
 
-# Executar testes com interface gráfica
-npx cypress open
-```
-# Excutar testes com tags
-```bash
-npx cypress run --env tags='@learn'
-```
+O AppAction em `cypress/support/app-actions.js` autentica pela API, prepara o armazenamento local e usa `cy.session` para reutilizar a sessão. A página de login fica em `cypress/pages/LoginPage.js` e é compartilhada pelos testes de interface.
 
-## 🛠 Tecnologias utilizadas
-
-- **Cypress** - Framework de testes E2E
-- **Cucumber** - Ferramenta BDD para escrita de cenários
-- **JavaScript** - Linguagem de programação
-
-## 📚 Recursos de aprendizado
-
-Este projeto foi criado para fins educacionais da EBAC (Escola Britânica de Artes Criativas e Tecnologia).
+As credenciais usadas são as contas de demonstração do Hub. Para outra porta, configure a variável `CYPRESS_BASE_URL` antes da execução.
